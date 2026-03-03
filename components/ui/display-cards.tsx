@@ -39,24 +39,28 @@ function DisplayCard({
     <Wrapper {...wrapperProps}>
       <div
         className={cn(
-          "relative flex h-36 w-[22rem] -skew-y-[8deg] select-none flex-col justify-between rounded-xl border-2 bg-muted/70 backdrop-blur-sm px-4 py-3 transition-all duration-700 after:absolute after:-right-1 after:top-[-5%] after:h-[110%] after:w-[20rem] after:bg-gradient-to-l after:from-background after:to-transparent after:content-[''] hover:border-white/20 hover:bg-muted [&>*]:flex [&>*]:items-center [&>*]:gap-2",
+          "relative flex h-48 w-[28rem] -skew-y-[8deg] select-none flex-col justify-between rounded-xl border-2 bg-muted/70 backdrop-blur-sm px-8 py-6 transition-all duration-500 hover:border-white/20 hover:bg-muted [&>*]:flex [&>*]:items-start [&>*]:gap-2",
           href && "cursor-pointer",
           className
         )}
       >
-        <div>
-          <span className="relative inline-block rounded-full bg-blue-800 p-1">
-            {icon}
-          </span>
-          <p className={cn("text-lg font-medium", titleClassName)}>{title}</p>
-          {href ? (
-            <span className="ml-auto text-muted-foreground">
-              <ExternalLink className="size-4" />
+        <div className="flex flex-col gap-3 w-full">
+          <div className="flex items-center gap-2">
+            <span className="relative inline-block rounded-full bg-blue-800 p-1 flex-shrink-0">
+              {icon}
             </span>
-          ) : null}
+            {href ? (
+              <span className="ml-auto text-muted-foreground flex-shrink-0">
+                <ExternalLink className="size-5" />
+              </span>
+            ) : null}
+          </div>
+          <p className={cn("text-lg font-semibold line-clamp-2 break-words pr-8", titleClassName)}>
+            {title}
+          </p>
         </div>
-        <p className="whitespace-nowrap text-lg">{description}</p>
-        <p className="text-muted-foreground">{date}</p>
+        <p className="text-base line-clamp-4 break-words">{description}</p>
+        <p className="text-sm text-muted-foreground">{date}</p>
       </div>
     </Wrapper>
   );
@@ -70,21 +74,21 @@ export default function DisplayCards({ cards }: DisplayCardsProps) {
   const defaultCards = [
     {
       className:
-        "[grid-area:stack] hover:-translate-y-10 before:absolute before:w-[100%] before:outline-1 before:rounded-xl before:outline-border before:h-[100%] before:content-[''] before:bg-blend-overlay before:bg-background/50 grayscale-[100%] hover:before:opacity-0 before:transition-opacity before:duration:700 hover:grayscale-0 before:left-0 before:top-0",
+        "absolute left-1/2 -translate-x-1/2 top-0 hover:translate-y-3 hover:scale-105 before:absolute before:w-[100%] before:outline-1 before:rounded-xl before:outline-border before:h-[100%] before:content-[''] before:bg-blend-overlay before:bg-background/50 grayscale-[100%] hover:before:opacity-0 before:transition-opacity before:duration-700 hover:grayscale-0 before:left-0 before:top-0 z-25",
     },
     {
       className:
-        "[grid-area:stack] translate-x-16 translate-y-10 hover:-translate-y-1 before:absolute before:w-[100%] before:outline-1 before:rounded-xl before:outline-border before:h-[100%] before:content-[''] before:bg-blend-overlay before:bg-background/50 grayscale-[100%] hover:before:opacity-0 before:transition-opacity before:duration:700 hover:grayscale-0 before:left-0 before:top-0",
+        "absolute left-1/2 -translate-x-1/2 top-8 hover:translate-y-2 hover:scale-105 before:absolute before:w-[100%] before:outline-1 before:rounded-xl before:outline-border before:h-[100%] before:content-[''] before:bg-blend-overlay before:bg-background/50 grayscale-[100%] hover:before:opacity-0 before:transition-opacity before:duration-700 hover:grayscale-0 before:left-0 before:top-0 z-20",
     },
     {
-      className: "[grid-area:stack] translate-x-32 translate-y-20 hover:translate-y-10",
+      className: "absolute left-1/2 -translate-x-1/2 top-16 hover:translate-y-1 hover:scale-105 z-15",
     },
   ];
 
   const displayCards = cards || defaultCards;
 
   return (
-    <div className="grid [grid-template-areas:'stack'] place-items-center opacity-100 animate-in fade-in-0 duration-700">
+    <div className="relative w-full h-72 flex items-center justify-center">
       {displayCards.map((cardProps, index) => (
         <DisplayCard key={index} {...cardProps} />
       ))}

@@ -46,26 +46,26 @@ function Hero({
           <div className="flex gap-4 flex-col">
             <h1 className="text-5xl md:text-7xl max-w-3xl tracking-tighter text-center font-regular">
               <span className="text-white">{name}</span>
-              <span className="relative flex w-full justify-center overflow-hidden text-center md:pb-4 md:pt-2">
-                &nbsp;
+              <div className="relative w-full h-20 md:h-24 flex items-center justify-center overflow-hidden">
                 {titles.map((title, index) => (
                   <motion.span
                     key={index}
-                    initial={{ opacity: 0, y: "-100" }}
-                    transition={{ type: "spring", stiffness: 50 }}
+                    initial={{ opacity: 0, y: 40 }}
                     animate={
                       titleNumber === index
-                        ? { y: 0, opacity: 1 }
-                        : { y: titleNumber > index ? -150 : 150, opacity: 0 }
+                        ? { opacity: 1, y: 0 }
+                        : { opacity: 0, y: -40 }
                     }
+                    transition={{ duration: 0.5, ease: "easeInOut" }}
+                    className="absolute text-white text-center"
                   >
                     {title}
                   </motion.span>
                 ))}
-              </span>
+              </div>
             </h1>
 
-            <p className="text-lg md:text-xl leading-relaxed tracking-tight text-white/70 max-w-2xl text-center">
+            <p className="text-xl md:text-2xl leading-relaxed tracking-tight text-white/70 max-w-2xl text-center">
               {tagline}
             </p>
           </div>

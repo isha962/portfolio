@@ -223,15 +223,15 @@ export default function Home() {
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8 }}
-              className="space-y-12"
+              className="space-y-20"
             >
               <h2 className="text-4xl md:text-5xl font-bold text-white text-center">Featured Projects</h2>
 
-              <div className="flex justify-center">
+              <div className="flex justify-center pt-8">
                 <DisplayCards cards={projectCards} />
               </div>
 
-              <div className="text-center">
+              <div className="text-center pt-32">
                 <p className="text-white/70 mb-4">Explore more projects on GitHub</p>
                 <Button asChild>
                   <a href="https://github.com/isha962" target="_blank" rel="noreferrer" className="gap-2">
